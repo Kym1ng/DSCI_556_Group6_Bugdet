@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Analytics - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .analytics-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .analytics-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .analytics-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .chart-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .progress-bar-container {
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #e0f7ff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+        
+        .tips-section {
+            margin-top: 20px;
+        }
+        
+        .tip-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .tip-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3436;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tip-content {
+            font-size: 14px;
+            color: #2d3436;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-header">
+            <a href="dashboard.html" class="back-button">Back</a>
+            <div class="title">Budget Analytics</div>
+        </div>
+        
+        <div class="analytics-header">
+            <div class="analytics-title">📊 Budget Analytics</div>
+            <div class="analytics-subtitle">Track your spending patterns and insights</div>
+        </div>
+        
+        <div class="page-content">
+            <!-- Total Overview -->
+            <div class="chart-container">
+                <div class="chart-title">Total Overview</div>
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 48px; font-weight: 700; color: var(--accent-color);">49%</div>
+                    <div style="font-size: 14px; color: var(--text-tertiary); margin-top: 5px;">of budget used</div>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">$980</div>
+                        <div class="stat-label">Spent</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">$1,020</div>
+                        <div class="stat-label">Remaining</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spending by Category -->
+            <div class="chart-container">
+                <div class="chart-title">Spending by Category</div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>✈️ Flights</span>
+                        <span style="font-weight: 600;">100%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>🏠 Lodging</span>
+                        <span style="font-weight: 600;">60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>🍴 Food</span>
+                        <span style="font-weight: 600;">40%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 40%;"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>🏄 Activities</span>
+                        <span style="font-weight: 600;">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Budget Tips -->
+            <div class="tips-section">
+                <div class="card-header">💡 Budget Tips & Insights</div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>💪</span>
+                        <span>Great Progress!</span>
+                    </div>
+                    <div class="tip-content">
+                        You're spending 40% less on food compared to your last trip. Keep it up!
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>🎯</span>
+                        <span>Smart Planning</span>
+                    </div>
+                    <div class="tip-content">
+                        Your lodging expenses are well within budget. Consider allocating more to activities if you want to explore more!
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>📈</span>
+                        <span>Spending Trend</span>
+                    </div>
+                    <div class="tip-content">
+                        Based on your current spending rate, you're on track to stay within budget. You'll have approximately $1,020 remaining for the rest of your trip.
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-title">
+                        <span>💡</span>
+                        <span>Savings Opportunity</span>
+                    </div>
+                    <div class="tip-content">
+                        You haven't spent anything on activities yet. Consider booking group activities early to get better deals!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item active">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+</body>
+</html>
+

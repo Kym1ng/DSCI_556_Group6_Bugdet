@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Feed - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .feed-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, #0099cc 100%);
+            color: white;
+        }
+        
+        .feed-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .feed-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .pinned-section {
+            background: #fff9e6;
+            border-left: 4px solid var(--warning-color);
+            padding: 12px 16px;
+            margin: 15px 20px;
+            border-radius: 8px;
+        }
+        
+        .pinned-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--warning-color);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .comment-section {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .comment {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ddd;
+            line-height: 32px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .comment-content {
+            flex-grow: 1;
+            background: #f8f9fa;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .add-comment {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .add-comment input {
+            flex-grow: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .add-comment button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-header">
+            <a href="dashboard.html" class="back-button">Back</a>
+            <div class="title">Activity Feed</div>
+        </div>
+        
+        <div class="feed-header">
+            <div class="feed-title">📋 Shared Expense Feed</div>
+            <div class="feed-subtitle">All group transactions and updates</div>
+        </div>
+        
+        <div class="page-content">
+            <!-- Pinned Post -->
+            <div class="pinned-section">
+                <div class="pinned-label">📌 Pinned</div>
+                <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 5px;">
+                    Payment Reminder: Airbnb deposit due by Nov 5
+                </div>
+                <div style="font-size: 12px; color: var(--text-tertiary);">
+                    Posted by Maggie M. • 2 days ago
+                </div>
+            </div>
+            
+            <!-- Timeline Items -->
+            <a href="receipt-detail.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Flame X</b> paid for <b>Groceries at Ralphs</b></div>
+                        <div class="feed-amount">$85.40</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 2 Comments</span>
+                            <span>&bull;</span>
+                            <span style="color: var(--text-tertiary);">2h ago</span>
+                        </div>
+                        <div class="reactions">
+                            <button class="reaction-btn active">👍 3</button>
+                            <button class="reaction-btn">❤️ 1</button>
+                            <button class="reaction-btn">😊</button>
+                        </div>
+                        <div class="comment-section">
+                            <div class="comment">
+                                <div class="comment-avatar">MM</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">Maggie M.</div>
+                                    <div>Thanks for picking this up! 🛒</div>
+                                </div>
+                            </div>
+                            <div class="comment">
+                                <div class="comment-avatar">CG</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">Chloe G.</div>
+                                    <div>I'll Venmo you my share right away 💸</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="receipt-detail.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">MM</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Maggie M.</b> paid for <b>Airbnb Booking</b></div>
+                        <div class="feed-amount">$480.00</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 0 Comments</span>
+                            <span>&bull;</span>
+                            <span style="color: var(--text-tertiary);">1d ago</span>
+                        </div>
+                        <div class="reactions">
+                            <button class="reaction-btn">👍 2</button>
+                            <button class="reaction-btn">🎉</button>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="receipt-detail.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">CG</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Chloe G.</b> paid for <b>Dinner at Tacos 1986</b></div>
+                        <div class="feed-amount">$62.10</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 0 Comments</span>
+                            <span>&bull;</span>
+                            <span style="color: var(--text-tertiary);">1d ago</span>
+                        </div>
+                        <div class="reactions">
+                            <button class="reaction-btn active">❤️ 3</button>
+                            <button class="reaction-btn">🔥</button>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="receipt-detail.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Flame X</b> paid for <b>Uber to Airport</b></div>
+                        <div class="feed-amount">$45.20</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 1 Comment</span>
+                            <span>&bull;</span>
+                            <span style="color: var(--text-tertiary);">2d ago</span>
+                        </div>
+                        <div class="reactions">
+                            <button class="reaction-btn">👍</button>
+                        </div>
+                        <div class="comment-section">
+                            <div class="comment">
+                                <div class="comment-avatar">MM</div>
+                                <div class="comment-content">
+                                    <div class="comment-author">Maggie M.</div>
+                                    <div>Safe travels! ✈️</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="receipt-detail.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">MM</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Maggie M.</b> paid for <b>Brunch at Café Noir</b></div>
+                        <div class="feed-amount">$78.50</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 3 Comments</span>
+                            <span>&bull;</span>
+                            <span style="color: var(--text-tertiary);">3d ago</span>
+                        </div>
+                        <div class="reactions">
+                            <button class="reaction-btn active">😋 4</button>
+                            <button class="reaction-btn">👍 2</button>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="receipt-detail.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">CG</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Chloe G.</b> paid for <b>Concert Tickets</b></div>
+                        <div class="feed-amount">$240.00</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 5 Comments</span>
+                            <span>&bull;</span>
+                            <span style="color: var(--text-tertiary);">4d ago</span>
+                        </div>
+                        <div class="reactions">
+                            <button class="reaction-btn active">🎉 5</button>
+                            <button class="reaction-btn">🔥 3</button>
+                            <button class="reaction-btn">❤️ 2</button>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item active">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+    <script>
+        // Reaction button toggle
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split Interface - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .split-header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #28a745 100%);
+            color: white;
+            padding: 20px;
+        }
+        
+        .split-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .split-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .recurring-detected {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            padding: 12px 16px;
+            margin: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recurring-detected .icon {
+            font-size: 24px;
+        }
+        
+        .recurring-detected .text {
+            flex-grow: 1;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        
+        .recurring-detected .action {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .expense-form {
+            padding: 20px;
+        }
+        
+        .amount-input {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid var(--border-color);
+            padding: 10px;
+            width: 100%;
+            margin: 20px 0;
+            color: var(--text-primary);
+        }
+        
+        .amount-input:focus {
+            outline: none;
+            border-bottom-color: var(--primary-color);
+        }
+        
+        .split-members {
+            margin: 20px 0;
+        }
+        
+        .member-split-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .member-split-item .member-info {
+            flex-grow: 1;
+        }
+        
+        .member-split-item .member-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .member-split-item .split-amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 80px;
+            text-align: right;
+        }
+        
+        .split-toggle {
+            display: flex;
+            background: #e9ecef;
+            border-radius: 8px;
+            padding: 4px;
+            margin: 15px 0;
+        }
+        
+        .split-toggle-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .split-toggle-btn.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-header">
+            <a href="dashboard.html" class="back-button">Back</a>
+            <div class="title">Add Expense</div>
+        </div>
+        
+        <div class="split-header">
+            <div class="split-title">💰 Split Expense</div>
+            <div class="split-subtitle">Add and split expenses in real-time</div>
+        </div>
+        
+        <div class="page-content">
+            <!-- Recurring Expense Detection -->
+            <div class="recurring-detected">
+                <div class="icon">🔄</div>
+                <div class="text">
+                    <strong>Recurring expense detected!</strong><br>
+                    This looks like "Groceries at Ralphs" from last week.
+                </div>
+                <div class="action" onclick="alert('Use same split')">Use Same</div>
+            </div>
+            
+            <div class="expense-form">
+                <div class="form-group">
+                    <label class="form-label" for="expense-name">What did you buy?</label>
+                    <input type="text" id="expense-name" class="form-input" placeholder="e.g., Groceries at Ralphs" value="Groceries at Ralphs">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="expense-amount">Amount</label>
+                    <input type="number" id="expense-amount" class="amount-input" placeholder="0.00" value="85.40" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="expense-category">Category</label>
+                    <select id="expense-category" class="form-input">
+                        <option>Food</option>
+                        <option>Transportation</option>
+                        <option>Lodging</option>
+                        <option>Activities</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <!-- Split Method Toggle -->
+                <div class="split-toggle">
+                    <button class="split-toggle-btn active">Equal</button>
+                    <button class="split-toggle-btn">Custom</button>
+                    <button class="split-toggle-btn">Percentage</button>
+                </div>
+                
+                <!-- Split Members -->
+                <div class="split-members">
+                    <div class="card-header">Split Between</div>
+                    
+                    <div class="member-split-item">
+                        <div class="profile-pic" style="width: 40px; height: 40px; line-height: 40px;">FX</div>
+                        <div class="member-info">
+                            <div class="member-name">Flame X</div>
+                        </div>
+                        <div class="split-amount">$28.47</div>
+                    </div>
+                    
+                    <div class="member-split-item">
+                        <div class="profile-pic" style="width: 40px; height: 40px; line-height: 40px;">MM</div>
+                        <div class="member-info">
+                            <div class="member-name">Maggie M.</div>
+                        </div>
+                        <div class="split-amount">$28.47</div>
+                    </div>
+                    
+                    <div class="member-split-item">
+                        <div class="profile-pic" style="width: 40px; height: 40px; line-height: 40px;">CG</div>
+                        <div class="member-info">
+                            <div class="member-name">Chloe G.</div>
+                        </div>
+                        <div class="split-amount">$28.47</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Receipt (Optional)</label>
+                    <input type="file" class="form-input" accept="image/*">
+                </div>
+                
+                <button class="cta-button" onclick="window.location.href='activity.html'">
+                    Add Expense
+                </button>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+    <script>
+        // Update split amounts when total changes
+        document.getElementById('expense-amount').addEventListener('input', function(e) {
+            const total = parseFloat(e.target.value) || 0;
+            const perPerson = (total / 3).toFixed(2);
+            document.querySelectorAll('.split-amount').forEach(el => {
+                el.textContent = '$' + perPerson;
+            });
+        });
+        
+        // Split toggle
+        document.querySelectorAll('.split-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.split-toggle-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

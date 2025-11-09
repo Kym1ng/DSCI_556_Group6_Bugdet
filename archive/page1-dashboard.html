@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Main Page</title>
+    <style>
+        /* Basic Setup */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Phone Container */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #333;
+        }
+
+        .page-content {
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .progress-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(#00aaff 0% 49%, #e0f7ff 49% 100%);
+            margin: 10px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .progress-circle::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        .progress-text {
+            position: relative;
+            text-align: center;
+            z-index: 1;
+        }
+        .progress-text .spent-label { font-size: 14px; color: #555; font-weight: 500; }
+        .progress-text .spent-amount { font-size: 36px; font-weight: 700; color: #111; margin: 4px 0; }
+        .progress-text .total-budget { font-size: 16px; color: #777; }
+        
+        .budget-list .list-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .budget-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .budget-item .icon { font-size: 24px; margin-right: 15px; }
+        .budget-item .item-details { flex-grow: 1; font-size: 16px; font-weight: 500; color: #333; }
+        .budget-item .item-amount { font-size: 16px; font-weight: 600; color: #111; }
+        .budget-item .item-sub-amount { font-size: 12px; color: #777; }
+
+        .cta-button {
+            width: 90%;
+            padding: 16px;
+            background-color: #007aff;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="page-content">
+            <div class="progress-circle">
+                <div class="progress-text">
+                    <div class="spent-label">Spent:</div>
+                    <div class="spent-amount">$980</div>
+                    <div class="total-budget">/$2000</div>
+                </div>
+            </div>
+
+            <div class="budget-list">
+                <div class="list-header">Budget Categories</div>
+                <div class="budget-item">
+                    <div class="icon">✈️</div>
+                    <div class="item-details">Flights</div>
+                    <div class="item-amount">
+                        <div>$300</div>
+                        <div class="item-sub-amount">$300 / $300</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="icon">🏠</div>
+                    <div class="item-details">Lodging (Airbnb)</div>
+                    <div class="item-amount">
+                        <div>$480</div>
+                        <div class="item-sub-amount">$480 / $800</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="icon">🍴</div>
+                    <div class="item-details">Food</div>
+                    <div class="item-amount">
+                        <div>$200</div>
+                        <div class="item-sub-amount">$200 / $500</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="icon">🏄</div>
+                    <div class="item-details">Activities</div>
+                    <div class="item-amount">
+                        <div>$0</div>
+                        <div class="item-sub-amount">$0 / $400</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Door/Navigation Buttons to Page 2 and Page 4 -->
+            <a href="page2-activity.html" class="cta-button" style="background-color: #007aff; margin-top: 40px;">
+                🚪 Go to Activity Details
+            </a>
+            <a href="page4-visualization.html" class="cta-button" style="background-color: #34c759;">
+                📊 View Visualization
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
+

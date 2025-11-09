@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 40px 20px 30px;
+            text-align: center;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+            border: 4px solid white;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .profile-email {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .profile-menu {
+            padding: 20px;
+        }
+        
+        .menu-section {
+            margin-bottom: 30px;
+        }
+        
+        .menu-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: background 0.2s;
+        }
+        
+        .menu-item:hover {
+            background: #e9ecef;
+        }
+        
+        .menu-item-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .menu-item-text {
+            flex-grow: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .menu-item-arrow {
+            color: var(--text-tertiary);
+            font-size: 18px;
+        }
+        
+        .logout-button {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .logout-button:hover {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-header">
+            <a href="dashboard.html" class="back-button">Back</a>
+            <div class="title">Profile</div>
+        </div>
+        
+        <div class="profile-header">
+            <div class="profile-avatar">FX</div>
+            <div class="profile-name">Flame X</div>
+            <div class="profile-email">flame.x@example.com</div>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Groups</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">$2,450</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Expenses</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Account</div>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">👤</div>
+                    <div class="menu-item-text">Edit Profile</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">🔔</div>
+                    <div class="menu-item-text">Notifications</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">🔒</div>
+                    <div class="menu-item-text">Privacy & Security</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-section-title">Preferences</div>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">🎨</div>
+                    <div class="menu-item-text">Theme & Display</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">💱</div>
+                    <div class="menu-item-text">Currency</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">📊</div>
+                    <div class="menu-item-text">Dashboard Settings</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+            </div>
+            
+            <div class="menu-section">
+                <div class="menu-section-title">Support</div>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">❓</div>
+                    <div class="menu-item-text">Help Center</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">📧</div>
+                    <div class="menu-item-text">Contact Us</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-item-icon">📄</div>
+                    <div class="menu-item-text">Terms & Privacy</div>
+                    <div class="menu-item-arrow">›</div>
+                </a>
+            </div>
+            
+            <a href="login.html" class="cta-button logout-button" style="margin-top: 30px;">
+                Log Out
+            </a>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item active">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+</body>
+</html>
+

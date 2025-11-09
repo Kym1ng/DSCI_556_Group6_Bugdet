@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Details</title>
+    <style>
+        /* Basic Setup */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Phone Container */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #333;
+        }
+
+        .page-header {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .page-header .title {
+            font-size: 17px;
+            font-weight: 600;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .page-header .back-button {
+            font-size: 16px;
+            color: #007aff;
+            text-decoration: none;
+            cursor: pointer;
+            position: absolute;
+            left: 20px;
+        }
+
+        .page-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            height: calc(100% - 50px);
+        }
+
+        .timeline-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+        .timeline-item:hover { background-color: #f9f9f9; }
+        .timeline-item .profile-pic {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+            text-align: center;
+            line-height: 45px;
+            font-weight: 600;
+            color: #555;
+        }
+        .timeline-item .feed-content { flex-grow: 1; }
+        .timeline-item .feed-header { font-size: 15px; font-weight: 600; color: #222; }
+        .timeline-item .feed-amount { font-size: 16px; font-weight: 700; color: #111; }
+        .timeline-item .feed-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="page-header">
+            <a href="page1-dashboard.html" class="back-button">Back</a>
+            <div class="title">Activity Details</div>
+        </div>
+        <div class="page-content">
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Flame X</b> paid for <b>Groceries at Ralphs</b></div>
+                        <div class="feed-amount">$85.40</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 2 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">MM</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Maggie M.</b> paid for <b>Airbnb Booking</b></div>
+                        <div class="feed-amount">$480.00</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 0 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">CG</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Chloe G.</b> paid for <b>Dinner at Tacos 1986</b></div>
+                        <div class="feed-amount">$62.10</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 0 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Flame X</b> paid for <b>Uber to Airport</b></div>
+                        <div class="feed-amount">$45.20</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 1 Comment</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">MM</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Maggie M.</b> paid for <b>Brunch at Café Noir</b></div>
+                        <div class="feed-amount">$78.50</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 3 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">CG</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Chloe G.</b> paid for <b>Concert Tickets</b></div>
+                        <div class="feed-amount">$240.00</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 5 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Flame X</b> paid for <b>Gas Station</b></div>
+                        <div class="feed-amount">$52.75</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 0 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">MM</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Maggie M.</b> paid for <b>Beach Equipment Rental</b></div>
+                        <div class="feed-amount">$120.00</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 2 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">CG</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Chloe G.</b> paid for <b>Souvenir Shop</b></div>
+                        <div class="feed-amount">$35.80</div>
+                        <div class="feed-social">
+                            <span>📷 1 Receipt</span>
+                            <span>&bull;</span>
+                            <span>💬 1 Comment</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="page3-activity-img.html" style="text-decoration: none; color: inherit;">
+                <div class="timeline-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="feed-content">
+                        <div class="feed-header"><b>Flame X</b> paid for <b>Parking Fee</b></div>
+                        <div class="feed-amount">$18.00</div>
+                        <div class="feed-social">
+                            <span>📷 0 Receipts</span>
+                            <span>&bull;</span>
+                            <span>💬 0 Comments</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
+

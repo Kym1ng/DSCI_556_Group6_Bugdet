@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Detail - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .receipt-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .expense-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .expense-paid-by {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .reactions-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .reactions-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        
+        .comment-section {
+            margin-top: 25px;
+        }
+        
+        .comment {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            line-height: 40px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .comment-content {
+            flex-grow: 1;
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 12px;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+        
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 5px;
+        }
+        
+        .add-comment {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .add-comment input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        
+        .add-comment button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-header">
+            <a href="activity.html" class="back-button">Back</a>
+            <div class="title">Receipt Detail</div>
+        </div>
+        
+        <div class="page-content">
+            <div class="receipt-image">
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 15px;">📄</div>
+                    <div style="font-size: 18px;">Full Screen Receipt</div>
+                    <div style="font-size: 14px; margin-top: 10px; opacity: 0.9;">Groceries at Ralphs</div>
+                </div>
+            </div>
+            
+            <div class="expense-title">$85.40 - Groceries at Ralphs</div>
+            <div class="expense-paid-by">Paid by Flame X on Oct 29, 2025</div>
+            
+            <!-- Reactions -->
+            <div class="reactions-section">
+                <div class="reactions-title">Reactions</div>
+                <div class="reactions">
+                    <button class="reaction-btn active">👍 3</button>
+                    <button class="reaction-btn">❤️ 1</button>
+                    <button class="reaction-btn">😊</button>
+                    <button class="reaction-btn">➕</button>
+                </div>
+            </div>
+
+            <div class="split-section">
+                <div class="list-header">Split Between:</div>
+                <div class="split-item">
+                    <div class="profile-pic" style="width: 40px; height: 40px; line-height: 40px;">FX</div>
+                    <div class="item-details">Flame X</div>
+                    <div class="item-amount">$28.47</div>
+                </div>
+                <div class="split-item">
+                    <div class="profile-pic" style="width: 40px; height: 40px; line-height: 40px;">MM</div>
+                    <div class="item-details">Maggie M.</div>
+                    <div class="item-amount">$28.47</div>
+                </div>
+                <div class="split-item">
+                    <div class="profile-pic" style="width: 40px; height: 40px; line-height: 40px;">CG</div>
+                    <div class="item-details">Chloe G.</div>
+                    <div class="item-amount">$28.47</div>
+                </div>
+            </div>
+            
+            <!-- Comments Section -->
+            <div class="comment-section">
+                <div class="card-header">Comments (2)</div>
+                
+                <div class="comment">
+                    <div class="comment-avatar">MM</div>
+                    <div class="comment-content">
+                        <div class="comment-author">Maggie M.</div>
+                        <div class="comment-text">Thanks for picking this up! 🛒</div>
+                        <div class="comment-time">2 hours ago</div>
+                    </div>
+                </div>
+                
+                <div class="comment">
+                    <div class="comment-avatar">CG</div>
+                    <div class="comment-content">
+                        <div class="comment-author">Chloe G.</div>
+                        <div class="comment-text">I'll Venmo you my share right away 💸</div>
+                        <div class="comment-time">1 hour ago</div>
+                    </div>
+                </div>
+                
+                <div class="add-comment">
+                    <input type="text" placeholder="Add a comment...">
+                    <button>Send</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item active">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+    <script>
+        // Reaction button toggle
+        document.querySelectorAll('.reaction-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('➕')) {
+                    // Show emoji picker (simplified)
+                    const emojis = ['👍', '❤️', '😊', '🎉', '🔥', '😋'];
+                    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    this.textContent = randomEmoji;
+                    this.classList.add('active');
+                } else {
+                    this.classList.toggle('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .dashboard-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+        }
+        
+        .group-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .group-members {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .alert-badge {
+            margin: 15px 20px;
+        }
+        
+        .insights-card {
+            margin: 15px 20px;
+        }
+        
+        .customize-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="dashboard-header">
+            <button class="customize-btn" onclick="alert('Customize dashboard settings')">⚙️</button>
+            <div class="group-name">Spring Break Trip 🏖️</div>
+            <div class="group-members">With Maggie M., Chloe G.</div>
+        </div>
+        
+        <div class="page-content">
+            <!-- Budget Alert -->
+            <div class="alert-badge">
+                <span>⚠️</span>
+                <span>You're at 49% of budget. On track! 💪</span>
+            </div>
+            
+            <!-- Spending Insights -->
+            <div class="insights-card">
+                <div class="title">💡 Spending Insight</div>
+                <div class="content">You're spending 40% less on food than your last trip. Great job staying within budget!</div>
+            </div>
+            
+            <!-- Progress Circle -->
+            <div class="progress-circle">
+                <div class="progress-text">
+                    <div class="spent-label">Spent:</div>
+                    <div class="spent-amount">$980</div>
+                    <div class="total-budget">/$2000</div>
+                </div>
+            </div>
+
+            <!-- Budget Categories -->
+            <div class="budget-list">
+                <div class="list-header">Budget Categories</div>
+                <div class="budget-item">
+                    <div class="icon">✈️</div>
+                    <div class="item-details">Flights</div>
+                    <div class="item-amount">
+                        <div>$300</div>
+                        <div class="item-sub-amount">$300 / $300</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="icon">🏠</div>
+                    <div class="item-details">Lodging (Airbnb)</div>
+                    <div class="item-amount">
+                        <div>$480</div>
+                        <div class="item-sub-amount">$480 / $800</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="icon">🍴</div>
+                    <div class="item-details">Food</div>
+                    <div class="item-amount">
+                        <div>$200</div>
+                        <div class="item-sub-amount">$200 / $500</div>
+                    </div>
+                </div>
+                <div class="budget-item">
+                    <div class="icon">🏄</div>
+                    <div class="item-details">Activities</div>
+                    <div class="item-amount">
+                        <div>$0</div>
+                        <div class="item-sub-amount">$0 / $400</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <a href="split-interface.html" class="cta-button secondary" style="margin-top: 20px;">
+                ➕ Add Expense
+            </a>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+</body>
+</html>
+

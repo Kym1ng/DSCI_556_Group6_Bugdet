@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Budget Planner - Social Budget App</title>
+    <link rel="stylesheet" href="../css/theme.css">
+    <style>
+        .planner-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .planner-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .planner-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .ai-suggestion {
+            background: #e3f2fd;
+            border-left: 4px solid var(--primary-color);
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .ai-suggestion .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .ai-suggestion .content {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+        
+        .template-section {
+            margin: 20px 0;
+        }
+        
+        .template-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .template-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .template-card.selected {
+            border-color: var(--primary-color);
+            background: #e3f2fd;
+        }
+        
+        .template-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .template-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .budget-category {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .category-input {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: right;
+        }
+        
+        .members-section {
+            margin: 20px 0;
+        }
+        
+        .member-tag {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 4px;
+        }
+        
+        .add-member-btn {
+            display: inline-block;
+            background: #e0e0e0;
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin: 4px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page-header">
+            <a href="dashboard.html" class="back-button">Back</a>
+            <div class="title">New Budget</div>
+        </div>
+        
+        <div class="planner-header">
+            <div class="planner-title">🤖 Smart Budget Planner</div>
+            <div class="planner-subtitle">AI-assisted planning for stress-free group expenses</div>
+        </div>
+        
+        <div class="page-content">
+            <!-- AI Suggestion -->
+            <div class="ai-suggestion">
+                <div class="label">💡 AI Suggestion</div>
+                <div class="content">Based on your past trips, I suggest allocating 40% for lodging, 30% for food, 20% for activities, and 10% for transportation.</div>
+            </div>
+            
+            <!-- Budget Templates -->
+            <div class="template-section">
+                <div class="card-header">Quick Templates</div>
+                <div class="template-grid">
+                    <div class="template-card selected">
+                        <div class="template-icon">✈️</div>
+                        <div class="template-name">Trip</div>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">🎉</div>
+                        <div class="template-name">Party</div>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">🏠</div>
+                        <div class="template-name">Shared Living</div>
+                    </div>
+                    <div class="template-card">
+                        <div class="template-icon">🍕</div>
+                        <div class="template-name">Dining</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Total Budget -->
+            <div class="form-group">
+                <label class="form-label" for="total-budget">Total Budget</label>
+                <input type="number" id="total-budget" class="form-input" placeholder="$2000" value="2000">
+            </div>
+            
+            <!-- Budget Categories -->
+            <div class="card-header">Budget Categories</div>
+            
+            <div class="budget-category">
+                <div class="category-header">
+                    <div class="category-name">✈️ Flights</div>
+                </div>
+                <input type="number" class="category-input" placeholder="$300" value="300">
+            </div>
+            
+            <div class="budget-category">
+                <div class="category-header">
+                    <div class="category-name">🏠 Lodging</div>
+                </div>
+                <input type="number" class="category-input" placeholder="$800" value="800">
+            </div>
+            
+            <div class="budget-category">
+                <div class="category-header">
+                    <div class="category-name">🍴 Food</div>
+                </div>
+                <input type="number" class="category-input" placeholder="$500" value="500">
+            </div>
+            
+            <div class="budget-category">
+                <div class="category-header">
+                    <div class="category-name">🏄 Activities</div>
+                </div>
+                <input type="number" class="category-input" placeholder="$400" value="400">
+            </div>
+            
+            <button class="add-member-btn" style="width: 100%; margin-top: 10px;">+ Add Category</button>
+            
+            <!-- Group Members -->
+            <div class="members-section">
+                <div class="card-header">Group Members</div>
+                <div style="margin-top: 12px;">
+                    <span class="member-tag">You</span>
+                    <span class="member-tag">Maggie M.</span>
+                    <span class="member-tag">Chloe G.</span>
+                    <button class="add-member-btn">+ Add</button>
+                </div>
+            </div>
+            
+            <!-- Split Options -->
+            <div class="form-group">
+                <label class="form-label">Split Method</label>
+                <select class="form-input">
+                    <option>Equal Split</option>
+                    <option>Custom Split</option>
+                    <option>By Percentage</option>
+                </select>
+            </div>
+            
+            <button class="cta-button" onclick="window.location.href='dashboard.html'">
+                Create Budget Plan
+            </button>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="activity.html" class="nav-item">
+                <div class="nav-icon">📋</div>
+                <div>Activity</div>
+            </a>
+            <a href="budget-planner.html" class="nav-item active">
+                <div class="nav-icon">➕</div>
+                <div>New</div>
+            </a>
+            <a href="visualization.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Analytics</div>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <div class="nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </div>
+    
+    <script src="../js/navigation.js"></script>
+    <script>
+        // Template selection
+        document.querySelectorAll('.template-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.template-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>
+

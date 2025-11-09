@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt Image</title>
+    <style>
+        /* Basic Setup */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Phone Container */
+        .app-container {
+            width: 375px;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #333;
+        }
+
+        .page-header {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .page-header .title {
+            font-size: 17px;
+            font-weight: 600;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .page-header .back-button {
+            font-size: 16px;
+            color: #007aff;
+            text-decoration: none;
+            cursor: pointer;
+            position: absolute;
+            left: 20px;
+        }
+
+        .page-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            height: calc(100% - 50px);
+        }
+
+        .receipt-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: default;
+        }
+
+        .expense-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .expense-paid-by { font-size: 14px; color: #555; margin-top: 5px; }
+
+        .split-section .list-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .split-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .split-item .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 12px;
+            line-height: 40px;
+            text-align: center;
+        }
+
+        .split-item .item-details { flex-grow: 1; font-size: 16px; font-weight: 500; }
+        .split-item .item-amount { font-size: 16px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="page-header">
+            <a href="page2-activity.html" class="back-button">Back</a>
+            <div class="title">Receipt Image</div>
+        </div>
+        <div class="page-content">
+            <div class="receipt-image">
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 15px;">📄</div>
+                    <div style="font-size: 18px;">Full Screen Receipt</div>
+                    <div style="font-size: 14px; margin-top: 10px; opacity: 0.9;">Groceries at Ralphs</div>
+                </div>
+            </div>
+            <div class="expense-title">$85.40 - Groceries at Ralphs</div>
+            <div class="expense-paid-by">Paid by Flame X on Oct 29, 2025</div>
+
+            <div class="split-section">
+                <div class="list-header">Split Between:</div>
+                <div class="split-item">
+                    <div class="profile-pic">FX</div>
+                    <div class="item-details">Flame X</div>
+                    <div class="item-amount">$28.47</div>
+                </div>
+                <div class="split-item">
+                    <div class="profile-pic">MM</div>
+                    <div class="item-details">Maggie M.</div>
+                    <div class="item-amount">$28.47</div>
+                </div>
+                <div class="split-item">
+                    <div class="profile-pic">CG</div>
+                    <div class="item-details">Chloe G.</div>
+                    <div class="item-amount">$28.47</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
